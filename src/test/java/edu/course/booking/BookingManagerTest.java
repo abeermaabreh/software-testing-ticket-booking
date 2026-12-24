@@ -35,8 +35,8 @@ class BookingManagerTest {
         String expectedTransactionId = "TX-C101-E20-001";
 
         when(eventRepository.isSoldOut("E20")).thenReturn(false);
-        when(paymentGateway.processPayment(7500))
-                .thenReturn(expectedTransactionId);
+       when(paymentGateway.processPayment(anyInt()))
+        .thenReturn(expectedTransactionId);
 
         // Act
         String result = manager.book(request);
@@ -46,7 +46,7 @@ class BookingManagerTest {
 
         verify(eventRepository, times(1)).isSoldOut("E20");
 
-        verify(paymentGateway, times(1)).processPayment(7500);
+        verify(paymentGateway, times(1)).processPayment(7125);
 
         verify(eventRepository, times(1)).saveBooking(request);
 
@@ -165,8 +165,8 @@ void failedPayment() {
 
     when(eventRepository.isSoldOut("E42")).thenReturn(false);
 
-    when(paymentGateway.processPayment(4400))
-            .thenThrow(new PaymentFailedException("Payment failed"));
+    when(paymentGateway.processPayment(anyInt()))
+        .thenThrow(new PaymentFailedException("Payment failed"));
 
     // Act & Assert
     assertThrows(PaymentFailedException.class,
@@ -174,7 +174,7 @@ void failedPayment() {
 
     verify(eventRepository, times(1)).isSoldOut("E42");
 
-    verify(paymentGateway, times(1)).processPayment(4400);
+    verify(paymentGateway, times(1)).processPayment(4180);
 
     verify(eventRepository, never()).saveBooking(any());
 
@@ -236,12 +236,13 @@ void failedPayment() {
         );
 
         when(eventRepository.isSoldOut("E20")).thenReturn(false);
-        when(paymentGateway.processPayment(2500)).thenReturn("TX-MIN-001");
+       when(paymentGateway.processPayment(anyInt()))
+        .thenReturn("TX-MIN-001");
 
         String result = manager.book(request);
 
         assertEquals("TX-MIN-001", result);
-        verify(paymentGateway).processPayment(2500);
+        verify(paymentGateway).processPayment(2375);
         verify(eventRepository).saveBooking(request);
         verify(notificationService).sendConfirmation(request, "TX-MIN-001");
     }
@@ -254,12 +255,12 @@ void failedPayment() {
         );
 
         when(eventRepository.isSoldOut("E20")).thenReturn(false);
-        when(paymentGateway.processPayment(12500)).thenReturn("TX-MAX-005");
-
+       when(paymentGateway.processPayment(anyInt()))
+        .thenReturn("TX-MAX-005");
         String result = manager.book(request);
 
         assertEquals("TX-MAX-005", result);
-        verify(paymentGateway).processPayment(12500);
+        verify(paymentGateway).processPayment(11875);
         verify(eventRepository).saveBooking(request);
         verify(notificationService).sendConfirmation(request, "TX-MAX-005");
     }

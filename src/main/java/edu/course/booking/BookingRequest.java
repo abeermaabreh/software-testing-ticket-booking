@@ -7,6 +7,9 @@ public class BookingRequest {
     private final String eventId;
     private final int ticketQuantity;
     private final int pricePerTicketInCents;
+    private final CustomerType customerType;
+    private final int totalOrdersInLastYear;
+    private final boolean subscribedToNewsletter;
 
     public BookingRequest(String customerId, String eventId,
                           int ticketQuantity, int pricePerTicketInCents) {
@@ -14,7 +17,24 @@ public class BookingRequest {
         this.eventId = eventId;
         this.ticketQuantity = ticketQuantity;
         this.pricePerTicketInCents = pricePerTicketInCents;
+        this.customerType = CustomerType.NEW;
+        this.totalOrdersInLastYear = 0;
+        this.subscribedToNewsletter = false;
     }
+    public BookingRequest(String customerId, String eventId,
+                      int ticketQuantity, int pricePerTicketInCents,
+                      CustomerType customerType,
+                      int totalOrdersInLastYear,
+                      boolean subscribedToNewsletter) {
+
+    this.customerId = customerId;
+    this.eventId = eventId;
+    this.ticketQuantity = ticketQuantity;
+    this.pricePerTicketInCents = pricePerTicketInCents;
+    this.customerType = customerType;
+    this.totalOrdersInLastYear = totalOrdersInLastYear;
+    this.subscribedToNewsletter = subscribedToNewsletter;
+}
 
     public String getCustomerId() {
         return customerId;
@@ -31,4 +51,17 @@ public class BookingRequest {
     public int getPricePerTicketInCents() {
         return pricePerTicketInCents;
     }
+
+    public CustomerType getCustomerType() {
+    return customerType;
 }
+
+public int getTotalOrdersInLastYear() {
+    return totalOrdersInLastYear;
+}
+
+public boolean isSubscribedToNewsletter() {
+    return subscribedToNewsletter;
+}
+}
+
