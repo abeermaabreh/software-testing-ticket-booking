@@ -296,4 +296,23 @@ void failedPayment() {
                         null
                 ));
     }
+
+    @Test
+    void discountedFinalAmountIsPassedToPaymentGateway() {
+        BookingRequest request = new BookingRequest(
+                "C500", "E90", 2, 5000,
+                CustomerType.REGULAR, 3, true
+        );
+        // subtotal = 10000; 5% base + 3% REGULAR + 2% newsletter = 10% -> finalAmount = 9000
+        when(eventRepository.isSoldOut("E90")).thenReturn(false);
+        when(paymentGateway.processPayment(9000)).thenReturn("TX-DISC-9000");
+
+        String result = manager.book(request);
+
+        assertEquals("TX-DISC-9000", result);
+        verify(paymentGateway, times(1)).processPayment(9000);
+        verify(eventRepository, times(1)).saveBooking(request);
+        verify(notificationService, times(1))
+                .sendConfirmation(request, "TX-DISC-9000");
+    }
 }

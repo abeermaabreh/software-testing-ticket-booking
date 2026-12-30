@@ -1,7 +1,7 @@
 SOFTWARE TESTING PROJECT SUBMISSION MANIFEST
 
 Course: Software Testing (2010031410)
-Milestone: 1
+Milestone: 2
 Group number: 2
 
 TEAM MEMBERS
@@ -10,12 +10,12 @@ TEAM MEMBERS
 
 REPOSITORY
 Repository URL: https://github.com/abeermaabreh/software-testing-ticket-booking
-Final commit hash: [To be updated with final commit hash after Abeer's push]
+Final commit hash: a887068ba9924b63f2415e8848ab0c770d2ebc1d
 Java version: 21.0.13.1 (OpenJDK Runtime Environment Temurin-21.0.13.1+2)
 Maven version: 3.9.9
 Build and test command: mvn clean test
 Test execution result: PASS
-Number of tests executed: 20
+Number of tests executed: 36
 
 AI USE DECLARATION
 Select one:
@@ -30,4 +30,4 @@ We confirm that the contribution matrix and repository history accurately repres
 Names and signatures or typed confirmations:
 - Dana Mohammad Asad (Confirmed)
 - Abeer Alaa Maabreh (Confirmed)
-Date: 2026-11-28
+Date: 2026-12-30
